@@ -204,6 +204,37 @@
     if (x) x.addEventListener('click', function () { tu.classList.add('closed'); try { sessionStorage.setItem('at-bubble', '1'); } catch (e) {} });
   }
 
+  // Header background videos: muted, looping YouTube films that fade in over the photo once playing
+  var vids = d.querySelectorAll('.bg-video[data-yt]');
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (vids.length && !reduce && !saveData) {
+    var YT = 'https://www.youtube-nocookie.com';
+    w.addEventListener('message', function (e) {
+      if (e.origin !== YT || typeof e.data !== 'string') return;
+      var m; try { m = JSON.parse(e.data); } catch (err) { return; }
+      var st = m && m.info && typeof m.info === 'object' ? m.info.playerState : (m && m.event === 'onStateChange' ? m.info : undefined);
+      if (st !== 1) return;
+      vids.forEach(function (v) {
+        var f = v.querySelector('iframe');
+        if (f && f.contentWindow === e.source) v.classList.add('playing');
+      });
+    });
+    vids.forEach(function (v) {
+      var id = v.getAttribute('data-yt');
+      var f = d.createElement('iframe');
+      f.src = YT + '/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(w.location.origin);
+      f.title = 'Background trip video';
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+      f.setAttribute('tabindex', '-1');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      f.addEventListener('load', function () {
+        // Ask the player to report state changes so the video only shows once it is actually playing
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: id }), YT); } catch (err) {}
+      });
+      v.appendChild(f);
+    });
+  }
+
   // Year
   d.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

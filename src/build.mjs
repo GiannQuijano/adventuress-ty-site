@@ -69,6 +69,19 @@ for (const t of TRIPS) {
   t.from = t.T.prices[0][1].replace(/^From\s+/i, '');
 }
 const bySlug = Object.fromEntries(TRIPS.map((t) => [t.slug, t]));
+// Client trip films, played muted and looping as the page header background.
+const VIDEOS = {
+  'grand-canyon-west': 'h84wcXVEB7w',
+  'mediterranean-cruise': 'utPz4sDMTfs',
+  china: 'a-XQVOBAfbY',
+  'jenesis-house-sedona': 'yI4-uStF8p4',
+  'amsterdam-swiss-alps': 'ilmm32MLg8M',
+  home: 'qN5hmTMgsLQ', // Whistler
+  trips: 'ka3B97kX0XQ', // Kauai
+  contact: '1JopLQASEWY', // Finland
+};
+const heroVideo = (key) => (VIDEOS[key] ? `<div class="bg-video" data-yt="${VIDEOS[key]}" aria-hidden="true"></div>` : '');
+const videoUrl = (key) => (VIDEOS[key] ? `https://youtu.be/${VIDEOS[key]}` : SOC.yt);
 // Past trips shown with the "Sold out" stamp. These are real past Adventuress Ty trips.
 const PAST = [
   { name: 'Dubai 2026 Adventure', dates: 'Oct 10–18, 2026', kind: 'Signature', where: 'Dubai, UAE', img: '11980c9ee130050eb8b6d1ecd8a7fb6a' },
@@ -261,6 +274,7 @@ function home() {
   const body = `
 <section class="hero">
   <img class="bg-img" src="${img('80eb6a63d526b8d9366391dae46f10fe')}" alt="A traveler strolling the beach at golden hour" fetchpriority="high">
+  ${heroVideo('home')}
   <div class="shade"></div>
   <div class="center load-in">
     <a class="play" href="${SOC.yt}" target="_blank" rel="noopener" aria-label="Watch the Adventuress Ty film on YouTube">${I.play()}</a>
@@ -390,6 +404,7 @@ function trips() {
   const body = `
 <section class="trips-hero">
   <img class="bg-img" src="${img('43aaf2efe9336c4fac21cfbeb6d6f627')}" alt="An arched window opening onto the sea" fetchpriority="high">
+  ${heroVideo('trips')}
   <div class="shade"></div>
   <div class="glass load-in"><span class="w">Welcome</span><h1>To the Adventuress Ty family</h1><span class="s">— All trips —</span></div>
 </section>
@@ -423,10 +438,11 @@ function tripPage(t) {
   const body = `
 <section class="trip-hero">
   <img class="bg-img" src="${img(T.heroImg)}" alt="" fetchpriority="high">
+  ${heroVideo(t.slug)}
   <div class="shade"></div>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/trips/">All trips</a> / ${esc(T.title)}</nav>
   <div class="center load-in">
-    <a class="play-sm" href="${SOC.yt}" target="_blank" rel="noopener" aria-label="Watch trip videos on YouTube">${I.play(22, '#F8F4EC')}</a>
+    <a class="play-sm" href="${videoUrl(t.slug)}" target="_blank" rel="noopener" aria-label="${VIDEOS[t.slug] ? 'Watch the trip film on YouTube' : 'Watch trip videos on YouTube'}">${I.play(22, '#F8F4EC')}</a>
     <h1>${esc(T.name)}</h1>
     <span class="dates">${esc(T.dates)}</span>
     <span class="stays">${esc(T.stays)}</span>
@@ -622,6 +638,7 @@ function contact() {
   const body = `
 <section class="contact-hero">
   <img class="bg-img" src="${img('43aaf2efe9336c4fac21cfbeb6d6f627')}" alt="An arched suite opening onto the sea" fetchpriority="high">
+  ${heroVideo('contact')}
   <div class="shade"></div>
   <div class="glass load-in"><h1>Contact us</h1><div class="rule" style="width:72px;margin:8px auto 0"></div></div>
 </section>
