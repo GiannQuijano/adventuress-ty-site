@@ -208,33 +208,38 @@
   var vids = d.querySelectorAll('.bg-video[data-yt]');
   var saveData = navigator.connection && navigator.connection.saveData;
   if (vids.length && !reduce && !saveData) {
-    var YT = 'https://www.youtube-nocookie.com';
-    w.addEventListener('message', function (e) {
-      if (e.origin !== YT || typeof e.data !== 'string') return;
-      var m; try { m = JSON.parse(e.data); } catch (err) { return; }
-      var st = m && m.info && typeof m.info === 'object' ? m.info.playerState : (m && m.event === 'onStateChange' ? m.info : undefined);
-      if (st !== 1) return;
+    var noCaptions = function (p) { try { p.unloadModule('captions'); p.unloadModule('cc'); } catch (err) {} };
+    var prevReady = w.onYouTubeIframeAPIReady;
+    w.onYouTubeIframeAPIReady = function () {
+      if (prevReady) prevReady();
       vids.forEach(function (v) {
-        var f = v.querySelector('iframe');
-        // Wait out YouTube's brief start-up controls overlay before fading the film in
-        if (f && f.contentWindow === e.source && !v.dataset.shown) { v.dataset.shown = '1';
-          ['captions', 'cc'].forEach(function (mod) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: [mod] }), YT); } catch (err) {} }); setTimeout(function () { v.classList.add('playing'); }, 5500); }
+        var id = v.getAttribute('data-yt'), slot = d.createElement('div');
+        v.appendChild(slot);
+        new w.YT.Player(slot, {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: id,
+          playerVars: { autoplay: 1, mute: 1, loop: 1, playlist: id, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, rel: 0, cc_load_policy: 0, origin: w.location.origin },
+          events: {
+            onReady: function (e) {
+              var f = e.target.getIframe();
+              f.setAttribute('tabindex', '-1'); f.setAttribute('title', 'Background trip video');
+              e.target.mute(); e.target.playVideo();
+            },
+            onApiChange: function (e) { noCaptions(e.target); },
+            onStateChange: function (e) {
+              if (e.data !== 1) return;
+              noCaptions(e.target);
+              // Wait out YouTube's brief start-up controls overlay before fading the film in
+              if (!v.dataset.shown) { v.dataset.shown = '1'; setTimeout(function () { v.classList.add('playing'); }, 5500); }
+            }
+          }
+        });
       });
-    });
-    vids.forEach(function (v) {
-      var id = v.getAttribute('data-yt');
-      var f = d.createElement('iframe');
-      f.src = YT + '/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1&origin=' + encodeURIComponent(w.location.origin);
-      f.title = 'Background trip video';
-      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
-      f.setAttribute('tabindex', '-1');
-      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      f.addEventListener('load', function () {
-        // Ask the player to report state changes so the video only shows once it is actually playing
-        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: id }), YT); } catch (err) {}
-      });
-      v.appendChild(f);
-    });
+    };
+    var s = d.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.async = true;
+    d.head.appendChild(s);
   }
 
   // Year
