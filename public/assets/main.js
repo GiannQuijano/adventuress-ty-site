@@ -204,14 +204,13 @@
     if (x) x.addEventListener('click', function () { tu.classList.add('closed'); try { sessionStorage.setItem('at-bubble', '1'); } catch (e) {} });
   }
 
-  // Header background videos: muted, looping YouTube films that fade in over the photo once playing
+  // Header background videos: muted, looping YouTube films that play as soon as the page opens
   var vids = d.querySelectorAll('.bg-video[data-yt]');
-  var saveData = navigator.connection && navigator.connection.saveData;
-  if (vids.length && !reduce && !saveData) {
+  if (vids.length && d.documentElement.classList.contains('vid')) {
     var noCaptions = function (p) { try { p.unloadModule('captions'); p.unloadModule('cc'); } catch (err) {} };
-    var prevReady = w.onYouTubeIframeAPIReady;
-    w.onYouTubeIframeAPIReady = function () {
-      if (prevReady) prevReady();
+    var started = false;
+    var startVideos = function () {
+      if (started) return; started = true;
       vids.forEach(function (v) {
         var id = v.getAttribute('data-yt'), slot = d.createElement('div');
         v.appendChild(slot);
@@ -229,17 +228,19 @@
             onStateChange: function (e) {
               if (e.data !== 1) return;
               noCaptions(e.target);
-              // Wait out YouTube's brief start-up controls overlay before fading the film in
-              if (!v.dataset.shown) { v.dataset.shown = '1'; setTimeout(function () { v.classList.add('playing'); }, 5500); }
+              v.classList.add('playing');
             }
           }
         });
       });
     };
-    var s = d.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    s.async = true;
-    d.head.appendChild(s);
+    // The API script is requested from the page head so the films start as soon as possible
+    if (w.YT && w.YT.Player) startVideos();
+    else {
+      var prevReady = w.onYouTubeIframeAPIReady;
+      w.onYouTubeIframeAPIReady = function () { if (prevReady) prevReady(); startVideos(); };
+      if (!d.querySelector('script[src*="youtube.com/iframe_api"]')) { var s = d.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; d.head.appendChild(s); }
+    }
   }
 
   // Year

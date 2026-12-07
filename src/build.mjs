@@ -129,7 +129,9 @@ function head({ title, desc, ogImg, canonical }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css?v=${VERSION}">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add('vid')</script>
 </head>`;
 }
 
@@ -237,9 +239,10 @@ ${header(active)}
 ${body}
 </main>
 ${footer()}`;
+  const finalHtml = body.includes('data-yt=') ? html.replace('</head>', '<script src="https://www.youtube.com/iframe_api" async></script>\n</head>') : html;
   const dest = path.join(out, file);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, html);
+  fs.writeFileSync(dest, finalHtml);
 }
 
 const tripCard = (t, badge) => `<a class="trip-card" href="${t.url}">
