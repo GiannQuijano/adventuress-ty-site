@@ -222,7 +222,9 @@
             onReady: function (e) {
               var f = e.target.getIframe();
               f.setAttribute('tabindex', '-1'); f.setAttribute('title', 'Background trip video');
-              e.target.mute(); e.target.playVideo();
+              e.target.mute();
+              // Only nudge playback if autoplay did not start it by itself
+              setTimeout(function () { if (e.target.getPlayerState && e.target.getPlayerState() !== 1) e.target.playVideo(); }, 1500);
             },
             onApiChange: function (e) { noCaptions(e.target); },
             onStateChange: function (e) {
