@@ -216,7 +216,8 @@
       if (st !== 1) return;
       vids.forEach(function (v) {
         var f = v.querySelector('iframe');
-        if (f && f.contentWindow === e.source) v.classList.add('playing');
+        // Wait out YouTube's brief start-up controls overlay before fading the film in
+        if (f && f.contentWindow === e.source && !v.dataset.shown) { v.dataset.shown = '1'; setTimeout(function () { v.classList.add('playing'); }, 3000); }
       });
     });
     vids.forEach(function (v) {
