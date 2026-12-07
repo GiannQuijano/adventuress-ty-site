@@ -276,10 +276,6 @@ function home() {
   <img class="bg-img" src="${img('80eb6a63d526b8d9366391dae46f10fe')}" alt="A traveler strolling the beach at golden hour" fetchpriority="high">
   ${heroVideo('home')}
   <div class="shade"></div>
-  <div class="center load-in">
-    <a class="play" href="${SOC.yt}" target="_blank" rel="noopener" aria-label="Watch the Adventuress Ty film on YouTube">${I.play()}</a>
-    <span class="watch">Watch the film</span>
-  </div>
   <div class="cta-stem"><a class="btn btn-mint" href="/trips/">Explore all trips</a><span class="stem"></span></div>
 </section>
 
@@ -442,7 +438,6 @@ function tripPage(t) {
   <div class="shade"></div>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/trips/">All trips</a> / ${esc(T.title)}</nav>
   <div class="center load-in">
-    <a class="play-sm" href="${videoUrl(t.slug)}" target="_blank" rel="noopener" aria-label="${VIDEOS[t.slug] ? 'Watch the trip film on YouTube' : 'Watch trip videos on YouTube'}">${I.play(22, '#F8F4EC')}</a>
     <h1>${esc(T.name)}</h1>
     <span class="dates">${esc(T.dates)}</span>
     <span class="stays">${esc(T.stays)}</span>
