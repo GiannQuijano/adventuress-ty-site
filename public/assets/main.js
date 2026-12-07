@@ -217,7 +217,7 @@
       vids.forEach(function (v) {
         var f = v.querySelector('iframe');
         // Wait out YouTube's brief start-up controls overlay before fading the film in
-        if (f && f.contentWindow === e.source && !v.dataset.shown) { v.dataset.shown = '1'; setTimeout(function () { v.classList.add('playing'); }, 3000); }
+        if (f && f.contentWindow === e.source && !v.dataset.shown) { v.dataset.shown = '1'; setTimeout(function () { v.classList.add('playing'); }, 5500); }
       });
     });
     vids.forEach(function (v) {
