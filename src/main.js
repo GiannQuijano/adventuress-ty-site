@@ -217,13 +217,14 @@
       vids.forEach(function (v) {
         var f = v.querySelector('iframe');
         // Wait out YouTube's brief start-up controls overlay before fading the film in
-        if (f && f.contentWindow === e.source && !v.dataset.shown) { v.dataset.shown = '1'; setTimeout(function () { v.classList.add('playing'); }, 5500); }
+        if (f && f.contentWindow === e.source && !v.dataset.shown) { v.dataset.shown = '1';
+          ['captions', 'cc'].forEach(function (mod) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: [mod] }), YT); } catch (err) {} }); setTimeout(function () { v.classList.add('playing'); }, 5500); }
       });
     });
     vids.forEach(function (v) {
       var id = v.getAttribute('data-yt');
       var f = d.createElement('iframe');
-      f.src = YT + '/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(w.location.origin);
+      f.src = YT + '/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1&origin=' + encodeURIComponent(w.location.origin);
       f.title = 'Background trip video';
       f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
       f.setAttribute('tabindex', '-1');
