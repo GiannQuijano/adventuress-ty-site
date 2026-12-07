@@ -509,11 +509,11 @@ function tripPage(t) {
 
 <section class="recap">
   <div class="inner">
-    <a class="l" href="${SOC.yt}" target="_blank" rel="noopener">
+    <a class="l" href="${videoUrl(t.slug)}" target="_blank" rel="noopener">
       <span class="thumb"><img class="cover" src="${img(T.recapImg)}" alt="" loading="lazy"><span>${I.play(34, '#FFFFFF')}</span></span>
       <span style="display:flex;flex-direction:column;gap:6px"><span class="k">Trip recap</span><span class="t">${esc(T.recap[0])} <em class="accent" style="color:#9ADBBE">${esc(T.recap[1])}</em> ${esc(T.recap[2])}</span></span>
     </a>
-    <a class="btn btn-ghost-mint" href="${SOC.yt}" target="_blank" rel="noopener">Watch the video</a>
+    <a class="btn btn-ghost-mint" href="${videoUrl(t.slug)}" target="_blank" rel="noopener">Watch the video</a>
   </div>
 </section>
 
