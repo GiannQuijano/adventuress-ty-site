@@ -502,16 +502,6 @@ function tripPage(t) {
   </div>
 </section>
 
-<section class="recap">
-  <div class="inner">
-    <a class="l" href="${videoUrl(t.slug)}" target="_blank" rel="noopener">
-      <span class="thumb"><img class="cover" src="${img(T.recapImg)}" alt="" loading="lazy"><span>${I.play(34, '#FFFFFF')}</span></span>
-      <span style="display:flex;flex-direction:column;gap:6px"><span class="k">Trip recap</span><span class="t">${esc(T.recap[0])} <em class="accent" style="color:#9ADBBE">${esc(T.recap[1])}</em> ${esc(T.recap[2])}</span></span>
-    </a>
-    <a class="btn btn-ghost-mint" href="${videoUrl(t.slug)}" target="_blank" rel="noopener">Watch the video</a>
-  </div>
-</section>
-
 <section class="rooms">
   <div class="wrap inner">
     <div class="sec-head" data-reveal><h2 class="h-caps">Accommodation details</h2><span class="pin">${I.pin}${esc(T.staysLine)}</span></div>
